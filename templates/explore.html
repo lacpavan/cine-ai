@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}CineAI · Explorar{% endblock %}
+{% block content %}
+<section class="page-header">
+    <div>
+        <h1>Explorar filmes</h1>
+    </div>
+    <a class="button primary" href="{{ url_for('movies.create_movie') }}">Novo filme</a>
+</section>
+
+<form class="search-panel" method="get" action="{{ url_for('movies.explore') }}">
+    <div class="search-input">
+        <span>⌕</span>
+        <input name="q" value="{{ query }}" placeholder="Título, gênero, descrição, palavra-chave, ator ou atriz">
+    </div>
+    <select name="genero">
+        <option value="">Todos os gêneros</option>
+        {% for genre in genres %}
+            <option value="{{ genre }}" {{ 'selected' if selected_genre == genre }}>{{ genre }}</option>
+        {% endfor %}
+    </select>
+    <button class="button primary" type="submit">Buscar</button>
+</form>
+
+<section class="movie-grid">
+    {% for movie in movies %}
+        {% include "_movie_card.html" %}
+    {% else %}
+        <p class="empty-state">Nenhum filme encontrado para esta busca.</p>
+    {% endfor %}
+</section>
+
+<nav class="pagination" aria-label="Paginação">
+    {% if page > 1 %}
+        <a href="{{ url_for('movies.explore', q=query, genero=selected_genre, page=page-1) }}">Anterior</a>
+    {% endif %}
+    <span>Página {{ page }} de {{ pages }}</span>
+    {% if page < pages %}
+        <a href="{{ url_for('movies.explore', q=query, genero=selected_genre, page=page+1) }}">Próxima</a>
+    {% endif %}
+</nav>
+{% endblock %}

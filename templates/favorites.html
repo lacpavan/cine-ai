@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Favoritos · CineAI{% endblock %}
+{% block content %}
+<section class="page-header">
+    <div>
+        <span class="eyebrow">Colecao pessoal</span>
+        <h1>Favoritos</h1>
+    </div>
+</section>
+<section class="movie-grid">
+    {% for movie in movies %}
+        {% include "_movie_card.html" %}
+    {% else %}
+        <p class="empty-state">Nenhum favorito por enquanto.</p>
+    {% endfor %}
+</section>
+{% endblock %}

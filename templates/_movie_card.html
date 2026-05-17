@@ -1,0 +1,33 @@
+<article class="movie-card reveal">
+    <a class="poster-link" href="{{ url_for('movies.detail', movie_id=movie.id) }}">
+        <img src="{{ movie.poster_url }}" alt="Poster de {{ movie.titulo }}" loading="lazy">
+        <span class="poster-glow"></span>
+    </a>
+    <div class="card-body">
+        <div>
+            <h3><a href="{{ url_for('movies.detail', movie_id=movie.id) }}">{{ movie.titulo }}</a></h3>
+            <p>{{ movie.genero }} · {{ movie.ano }}</p>
+            <p class="card-description">{{ movie.descricao }}</p>
+            {% if movie.similarity_score is defined %}
+                <span class="similarity-badge">{{ movie.similarity_score }}% similar</span>
+            {% endif %}
+        </div>
+        <div class="card-meta">
+            {% with rating=movie.nota_media %}
+                {% include "_stars.html" %}
+            {% endwith %}
+            <form action="{{ url_for('movies.favorite_movie', movie_id=movie.id) }}" method="post">
+                <input type="hidden" name="next" value="{{ request.full_path }}">
+                <button class="icon-button {{ 'active' if movie.favorito }}" title="Favoritar" aria-label="Favoritar {{ movie.titulo }}">
+                    ♥
+                </button>
+            </form>
+        </div>
+        {% if session.get("user") and movie.criado_por == session.get("user") %}
+            <form class="card-delete-form" action="{{ url_for('movies.delete_movie', movie_id=movie.id) }}" method="post" data-confirm="Excluir este filme?">
+                <input type="hidden" name="next" value="{{ request.full_path }}">
+                <button class="button danger small" type="submit">Excluir</button>
+            </form>
+        {% endif %}
+    </div>
+</article>

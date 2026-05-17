@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Meus Filmes · CineAI{% endblock %}
+{% block content %}
+<section class="page-header compact-page-header">
+    <div>
+        <h1>Meus Filmes</h1>
+        <p class="page-subtitle">Gerencie os filmes cadastrados pela sua conta.</p>
+    </div>
+    <a class="button primary" href="{{ url_for('movies.create_movie') }}">Cadastrar filme</a>
+</section>
+
+<form class="search-panel owner-search" method="get" action="{{ url_for('movies.my_movies') }}">
+    <div class="search-input">
+        <span>⌕</span>
+        <input name="q" value="{{ query }}" placeholder="Buscar por título, gênero ou descrição">
+    </div>
+    <button class="button primary" type="submit">Buscar</button>
+</form>
+
+{% if movies %}
+    <section class="movie-grid">
+        {% for movie in movies %}
+            <article class="movie-card reveal">
+                <a class="poster-link" href="{{ url_for('movies.detail', movie_id=movie.id) }}">
+                    <img src="{{ movie.poster_url }}" alt="Poster de {{ movie.titulo }}" loading="lazy">
+                    <span class="poster-glow"></span>
+                </a>
+                <div class="card-body">
+                    <div>
+                        <h3><a href="{{ url_for('movies.detail', movie_id=movie.id) }}">{{ movie.titulo }}</a></h3>
+                        <p>{{ movie.genero }} · {{ movie.ano }}</p>
+                        <p class="card-description">{{ movie.descricao }}</p>
+                    </div>
+                    <div class="owner-actions">
+                        <a class="button ghost small" href="{{ url_for('movies.edit_movie', movie_id=movie.id) }}">Editar</a>
+                        <form action="{{ url_for('movies.delete_movie', movie_id=movie.id) }}" method="post" data-confirm="Excluir este filme?">
+                            <input type="hidden" name="next" value="{{ url_for('movies.my_movies', q=query, page=page) }}">
+                            <button class="button danger small" type="submit">Excluir</button>
+                        </form>
+                    </div>
+                </div>
+            </article>
+        {% endfor %}
+    </section>
+
+    <nav class="pagination" aria-label="Paginação">
+        {% if page > 1 %}
+            <a href="{{ url_for('movies.my_movies', q=query, page=page-1) }}">Anterior</a>
+        {% endif %}
+        <span>Página {{ page }} de {{ pages }}</span>
+        {% if page < pages %}
+            <a href="{{ url_for('movies.my_movies', q=query, page=page+1) }}">Próxima</a>
+        {% endif %}
+    </nav>
+{% else %}
+    <section class="empty-state">
+        <h2>Nenhum filme cadastrado por você ainda.</h2>
+        <p>Adicione seu primeiro filme para começar a gerenciar sua própria seleção dentro do CineAI.</p>
+        <a class="button primary" href="{{ url_for('movies.create_movie') }}">Cadastrar filme</a>
+    </section>
+{% endif %}
+{% endblock %}

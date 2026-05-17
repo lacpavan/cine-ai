@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}CineAI{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/cineai-logo.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="topbar">
+            <a class="brand" href="{{ url_for('movies.home') }}">
+                <span class="brand-symbol" aria-hidden="true">
+                    <img src="{{ url_for('static', filename='images/cineai-logo.png') }}" alt="">
+                </span>
+                <span class="brand-copy">
+                    <strong>CineAI</strong>
+                    <small>Recomendações inteligentes</small>
+                </span>
+            </a>
+            <nav class="nav-links" aria-label="Navegação principal">
+                <a href="{{ url_for('movies.home') }}">Home</a>
+                <a href="{{ url_for('movies.explore') }}">Explorar</a>
+                <a href="{{ url_for('movies.create_movie') }}">Cadastrar</a>
+                {% if session.get("user") %}
+                    <a href="{{ url_for('movies.my_movies') }}">Meus Filmes</a>
+                {% endif %}
+                <a href="{{ url_for('movies.favorites') }}">Favoritos</a>
+                <a href="{{ url_for('movies.recommendations') }}">Recomendações</a>
+                <a href="{{ url_for('movies.about') }}">Sobre</a>
+                <a href="{{ url_for('movies.team') }}">Equipe</a>
+                {% if session.get("user") %}
+                    <form class="nav-form" action="{{ url_for('auth.logout') }}" method="post">
+                        <button type="submit">Sair</button>
+                    </form>
+                {% else %}
+                    <a href="{{ url_for('auth.login') }}">Login</a>
+                    <a href="{{ url_for('auth.register') }}">Cadastro</a>
+                {% endif %}
+            </nav>
+        </header>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-stack">
+                    {% for category, message in messages %}
+                        <div class="flash {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+        <footer class="site-footer">
+            <div>
+                <strong>CineAI</strong>
+                <p>Sistema acadêmico de recomendação audiovisual com TF-IDF e Cosine Similarity.</p>
+            </div>
+            <nav aria-label="Links institucionais">
+                <a href="{{ url_for('movies.about') }}">Sobre</a>
+                <a href="{{ url_for('movies.team') }}">Equipe</a>
+                <a href="{{ url_for('movies.recommendations') }}">Recomendações</a>
+            </nav>
+        </footer>
+    </div>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

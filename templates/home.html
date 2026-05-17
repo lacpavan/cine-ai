@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}CineAI · Home{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <span class="eyebrow">Sistema inteligente de recomendação</span>
+        <h1>CineAI</h1>
+        <p>Explore universos, emoções e narrativas através de uma plataforma moderna de recomendação audiovisual</p>
+        <div class="hero-actions">
+            <a class="button primary" href="{{ url_for('movies.explore') }}">Explorar catálogo</a>
+            <a class="button ghost" href="{{ url_for('movies.recommendations') }}">Ver recomendações</a>
+        </div>
+    </div>
+    <div class="hero-strip" aria-label="Filmes em destaque">
+        {% for movie in featured %}
+            <a href="{{ url_for('movies.detail', movie_id=movie.id) }}">
+                <img src="{{ movie.poster_url }}" alt="{{ movie.titulo }}">
+            </a>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section-head">
+    <div>
+        <span class="eyebrow">Feed</span>
+        <h2>Filmes bem avaliados</h2>
+    </div>
+    <a href="{{ url_for('movies.create_movie') }}" class="button small">Adicionar filme</a>
+</section>
+
+<section class="movie-grid">
+    {% for movie in movies %}
+        {% include "_movie_card.html" %}
+    {% endfor %}
+</section>
+{% endblock %}

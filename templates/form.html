@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Editar' if movie else 'Cadastrar' }} filme · CineAI{% endblock %}
+{% block content %}
+<section class="page-header">
+    <div>
+        <span class="eyebrow">CRUD de filmes</span>
+        <h1>{{ 'Editar filme' if movie else 'Cadastrar filme' }}</h1>
+    </div>
+</section>
+
+<form class="movie-form" method="post">
+    <label>Título
+        <input required name="titulo" value="{{ movie.titulo if movie else '' }}">
+    </label>
+    <label>Gênero
+        <input required name="genero" value="{{ movie.genero if movie else '' }}" placeholder="Drama, Suspense">
+    </label>
+    <label>Ano
+        <input required name="ano" type="number" min="1888" max="2100" value="{{ movie.ano if movie else '' }}">
+    </label>
+    <label>Direção
+        <input name="diretor" value="{{ movie.diretor if movie else '' }}" placeholder="Christopher Nolan">
+    </label>
+    <label class="wide">Atores e atrizes
+        <input name="elenco" value="{{ movie.elenco if movie else '' }}" placeholder="Nome 1, Nome 2, Nome 3">
+    </label>
+    <label>URL do poster
+        <input required name="poster_url" type="url" value="{{ movie.poster_url if movie else '' }}">
+    </label>
+    <label>Link IMDb
+        <input name="imdb_link" type="url" value="{{ movie.imdb_link if movie else '' }}" placeholder="https://www.imdb.com/title/...">
+    </label>
+    <label class="wide">Descrição
+        <textarea required name="descricao" rows="5">{{ movie.descricao if movie else '' }}</textarea>
+    </label>
+    <label class="wide">Palavras-chave
+        <input name="palavras_chave" value="{{ movie.palavras_chave if movie else '' }}" placeholder="espaço família futuro">
+    </label>
+    <div class="form-actions">
+        <a class="button ghost" href="{{ url_for('movies.explore') }}">Cancelar</a>
+        <button class="button primary" type="submit">Salvar</button>
+    </div>
+</form>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Cadastro · CineAI{% endblock %}
+{% block content %}
+<section class="auth-layout">
+    <form class="login-panel" method="post" novalidate>
+        <div>
+            <span class="eyebrow">Nova conta</span>
+            <h1>Criar cadastro</h1>
+            <p>Crie uma conta para cadastrar filmes e gerenciar apenas os títulos adicionados por você.</p>
+        </div>
+
+        <label>Usuário
+            <input required name="username" value="{{ username }}" placeholder="seu_usuario" autocomplete="username">
+        </label>
+        <label>E-mail
+            <input required name="email" type="email" value="{{ email }}" placeholder="voce@email.com" autocomplete="email">
+        </label>
+        <label>Senha
+            <input required name="password" type="password" placeholder="Mínimo de 6 caracteres" autocomplete="new-password">
+        </label>
+        <label>Confirmar senha
+            <input required name="confirm" type="password" placeholder="Repita sua senha" autocomplete="new-password">
+        </label>
+
+        <button class="button primary" type="submit">Criar conta</button>
+        <p class="login-hint">Já tem acesso? <a href="{{ url_for('auth.login') }}">Entrar no CineAI</a></p>
+    </form>
+</section>
+{% endblock %}

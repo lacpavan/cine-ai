@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}{{ movie.titulo }} · CineAI{% endblock %}
+{% block content %}
+<section class="detail-layout">
+    <div class="detail-poster">
+        <img src="{{ movie.poster_url }}" alt="Poster de {{ movie.titulo }}">
+    </div>
+    <div class="detail-copy">
+        <span class="eyebrow">{{ movie.genero }} · {{ movie.ano }}</span>
+        <h1>{{ movie.titulo }}</h1>
+        <div class="rating-line">
+            {% with rating=movie.nota_media %}
+                {% include "_stars.html" %}
+            {% endwith %}
+            <strong>{{ '%.1f'|format(movie.nota_media) }}</strong>
+        </div>
+        <p>{{ movie.descricao }}</p>
+        {% if movie.diretor or movie.elenco %}
+            <div class="credit-list">
+                {% if movie.diretor %}
+                    <p><strong>Direção:</strong> {{ movie.diretor }}</p>
+                {% endif %}
+                {% if movie.elenco %}
+                    <p><strong>Atores e atrizes:</strong> {{ movie.elenco }}</p>
+                {% endif %}
+            </div>
+        {% endif %}
+        <p class="keywords">{{ movie.palavras_chave }}</p>
+
+        <div class="detail-actions">
+            <form action="{{ url_for('movies.favorite_movie', movie_id=movie.id) }}" method="post">
+                <input type="hidden" name="next" value="{{ url_for('movies.detail', movie_id=movie.id) }}">
+                <button class="button {{ 'primary' if not movie.favorito else 'ghost' }}" type="submit">
+                    {{ 'Remover favorito' if movie.favorito else 'Favoritar' }}
+                </button>
+            </form>
+            {% if session.get("user") and movie.criado_por == session.get("user") %}
+                <a class="button ghost" href="{{ url_for('movies.edit_movie', movie_id=movie.id) }}">Editar</a>
+            {% endif %}
+            {% if movie.imdb_link %}
+                <a class="button ghost" href="{{ movie.imdb_link }}" target="_blank" rel="noreferrer">IMDb</a>
+            {% endif %}
+            {% if session.get("user") and movie.criado_por == session.get("user") %}
+                <form action="{{ url_for('movies.delete_movie', movie_id=movie.id) }}" method="post" data-confirm="Excluir este filme?">
+                    <input type="hidden" name="next" value="{{ url_for('movies.explore') }}">
+                    <button class="button danger" type="submit">Excluir</button>
+                </form>
+            {% endif %}
+        </div>
+
+        <form class="rating-form" action="{{ url_for('movies.rate_movie', movie_id=movie.id) }}" method="post">
+            <span>Avaliar</span>
+            <div class="star-input">
+                {% for score in range(5, 0, -1) %}
+                    <input type="radio" id="star-{{ score }}" name="nota" value="{{ score }}" required>
+                    <label for="star-{{ score }}">★</label>
+                {% endfor %}
+            </div>
+            <button class="button small" type="submit">Enviar</button>
+        </form>
+    </div>
+</section>
+
+<section class="section-head">
+    <div>
+        <h2>Filmes similares</h2>
+    </div>
+</section>
+<section class="movie-grid compact">
+    {% for movie in recommendations %}
+        {% include "_movie_card.html" %}
+    {% else %}
+        <p class="empty-state">Cadastre mais filmes para gerar recomendacoes.</p>
+    {% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Login · CineAI{% endblock %}
+{% block content %}
+<section class="auth-layout">
+    <form class="login-panel" method="post" novalidate>
+        <input type="hidden" name="next" value="{{ next_page }}">
+        <div>
+            <span class="eyebrow">Acesso administrativo</span>
+            <h1>Entrar no CineAI</h1>
+            <p>Faça login para cadastrar, editar e excluir filmes do catálogo.</p>
+        </div>
+
+        <label>Usuário ou e-mail
+            <input required name="identifier" value="{{ identifier }}" placeholder="admin ou admin@cineai.com" autocomplete="username">
+        </label>
+        <label>Senha
+            <input required name="password" type="password" placeholder="Digite sua senha" autocomplete="current-password">
+        </label>
+
+        <button class="button primary" type="submit">Entrar</button>
+        <p class="login-hint">Usuário acadêmico: <strong>admin</strong> · Senha: <strong>cineai123</strong></p>
+        <p class="login-hint">Ainda não tem conta? <a href="{{ url_for('auth.register') }}">Criar cadastro</a></p>
+    </form>
+</section>
+{% endblock %}

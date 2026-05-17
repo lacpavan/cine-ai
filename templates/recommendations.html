@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Recomendações · CineAI{% endblock %}
+{% block content %}
+<section class="page-header recommendation-header">
+    <div>
+        <h1>Sistema de recomendação baseado em TF-IDF e Cosine Similarity</h1>
+        <p>Compare descrição, gênero e palavras-chave para encontrar filmes semanticamente próximos.</p>
+    </div>
+</section>
+
+<section class="method-panel">
+    <div>
+        <span class="eyebrow">Como funciona a recomendação</span>
+        <h2>Processamento textual aplicado ao catálogo</h2>
+        <p>O CineAI combina sinopse, gênero e termos descritivos de cada filme em um corpus textual. Em seguida, o TF-IDF transforma esses textos em vetores numéricos, destacando palavras relevantes no catálogo.</p>
+    </div>
+    <div>
+        <h3>Cosine Similarity</h3>
+        <p>A similaridade do cosseno mede a proximidade entre o filme selecionado e os demais títulos. Quanto maior o score, maior a afinidade textual entre as obras.</p>
+    </div>
+</section>
+
+<form class="search-panel" method="get" action="{{ url_for('movies.recommendations') }}">
+    <select name="movie_id">
+        {% for movie in movies %}
+            <option value="{{ movie.id }}" {{ 'selected' if selected and selected.id == movie.id }}>{{ movie.titulo }}</option>
+        {% endfor %}
+    </select>
+    <button class="button primary" type="submit">Mais como este</button>
+</form>
+
+{% if selected %}
+    <section class="recommendation-base">
+        <img src="{{ selected.poster_url }}" alt="{{ selected.titulo }}">
+        <div>
+            <span class="eyebrow">Base da recomendação</span>
+            <h2>{{ selected.titulo }}</h2>
+            <p>{{ selected.descricao }}</p>
+        </div>
+    </section>
+{% endif %}
+
+<section class="movie-grid">
+    {% for movie in recommendations %}
+        {% include "_movie_card.html" %}
+    {% else %}
+        <p class="empty-state">Escolha um filme base para iniciar.</p>
+    {% endfor %}
+</section>
+{% endblock %}

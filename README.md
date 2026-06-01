@@ -137,3 +137,15 @@ O recomendador combina `descricao`, `genero` e `palavras_chave` de cada filme em
 4. Exibe os 5 filmes mais similares.
 
 Esse fluxo demonstra processamento de texto, aprendizado de máquina aplicado à recomendação e integração com uma aplicação web Flask.
+
+## Projeto desenvolvido por alunos do curso de Inteligência Artificial da USCS.
+
+| Nome | GitHub |
+|------|--------|
+| Larissa Pavan | [@lacpavan](https://github.com/lacpavan) |
+| Beatriz Mayumi | [@BiaMayumi](https://github.com/BiaMayumi) |
+| Thiago Alves Serra | [@thiagoexpressoDev](https://github.com/thiagoexpressoDev) |
+| Guilherme Carvalho | [@guilhermecarvalho173](https://github.com/guilhermecarvalho173) |
+| Samuel de Castro | — |
+| Luana Goto | — |
+| Maria Clara Esteves | [@uusaagii](https://github.com/uusaagii) |
